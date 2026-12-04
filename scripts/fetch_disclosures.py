@@ -3,7 +3,7 @@ Optional downloader for monthly AMC portfolio files listed in config/sources.yam
 
     python -m scripts.fetch_disclosures --month 2025-11
 
-URL patterns differ per AMC and change over time, so none are pre-filled; add the ones you use.
+URL patterns differ per AMC and change over time.
 Files land in data/disclosures/<YYYY-MM>/ and are skipped if already present. Failures are logged
 and never raise: the pipeline simply works with whatever files exist.
 """
