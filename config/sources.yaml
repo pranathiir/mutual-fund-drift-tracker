@@ -1,0 +1,12 @@
+# Optional: URLs that scripts/fetch_disclosures.py downloads each month.
+#
+# AMCs publish monthly portfolio statements on their own sites (AMFI's
+# "Portfolio Disclosure" page links to them). URL patterns differ per AMC and change
+# over time, so none are pre-filled: find the link for one month, replace the date part
+# with placeholders, and set enabled: true.
+#
+# Placeholders:  {yyyy}=2025  {mm}=11  {Mon}=Nov  {month}=November
+sources: []
+#  - name: example-amc
+#    url: "https://www.example-amc.com/downloads/portfolio/Monthly-Portfolio-{month}-{yyyy}.xlsx"
+#    enabled: false

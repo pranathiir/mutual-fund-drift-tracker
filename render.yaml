@@ -1,0 +1,12 @@
+# Render.com blueprint: New + > Blueprint > pick this repo.
+services:
+  - type: web
+    name: mutual-fund-drift-tracker
+    runtime: docker
+    plan: free
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: USE_POSTGRES
+        value: "false"
+      - key: ENABLE_UPLOAD
+        value: "false"

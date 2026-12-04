@@ -1,0 +1,44 @@
+# Funds to track across Aditya Birla Sun Life, Bajaj Finserv, and Franklin Templeton.
+#
+#   id        key stored in the database (<= 40 chars)
+#   name      display name
+#   category  one of the SEBI categories in src/config.py (CATEGORY_MANDATES)
+#   match     phrases used to find the scheme inside AMC portfolio files.
+#             A scheme matches when ALL words of ANY phrase appear in its name.
+#             (Names are normalised: "Mid Cap" == "Midcap", "&" == "and".)
+#
+# To inspect what schemes the parser sees in a file:
+#   python -m src.ingest --list-schemes data/disclosures/2026-10/franklin_temp_Monthly-Portfolio-ISIN-30-Oct-2026.xls
+
+auto_track: false   # true = also track any scheme whose NAME contains e.g. "Large Cap"
+
+funds:
+  # --- Aditya Birla Sun Life Mutual Fund ---
+  - {id: "absl-large-mid",  name: "Aditya Birla Sun Life Large & Mid Cap Fund", category: "Large & Mid Cap Fund", match: ["aditya birla sun life large and midcap"]}
+  - {id: "absl-large-cap",  name: "Aditya Birla Sun Life Large Cap Fund",       category: "Large Cap Fund",       match: ["aditya birla sun life large cap", "aditya birla sun life frontline equity"]}
+  - {id: "absl-mid-cap",    name: "Aditya Birla Sun Life Midcap Fund",          category: "Mid Cap Fund",         match: ["aditya birla sun life midcap"]}
+  - {id: "absl-small-cap",  name: "Aditya Birla Sun Life Small Cap Fund",       category: "Small Cap Fund",       match: ["aditya birla sun life small cap"]}
+  - {id: "absl-multi-cap",  name: "Aditya Birla Sun Life Multi-Cap Fund",       category: "Multi Cap Fund",       match: ["aditya birla sun life multi cap"]}
+  - {id: "absl-flexi-cap",  name: "Aditya Birla Sun Life Flexi Cap Fund",       category: "Flexi Cap Fund",       match: ["aditya birla sun life flexi cap"]}
+  - {id: "absl-elss",       name: "Aditya Birla Sun Life ELSS Tax Saver Fund",  category: "ELSS Fund",            match: ["aditya birla sun life elss tax saver"]}
+  - {id: "absl-focused",    name: "Aditya Birla Sun Life Focused Fund",         category: "Focused Fund",         match: ["aditya birla sun life focused"]}
+  - {id: "absl-value",      name: "Aditya Birla Sun Life Value Fund",           category: "Value Fund",           match: ["aditya birla sun life value"]}
+
+  # --- Bajaj Finserv Mutual Fund ---
+  - {id: "bajaj-large-mid", name: "Bajaj Finserv Large & Mid Cap Fund",         category: "Large & Mid Cap Fund", match: ["bajaj finserv large and midcap"]}
+  - {id: "bajaj-large-cap", name: "Bajaj Finserv Large Cap Fund",               category: "Large Cap Fund",       match: ["bajaj finserv large cap"]}
+  - {id: "bajaj-small-cap", name: "Bajaj Finserv Small Cap Fund",               category: "Small Cap Fund",       match: ["bajaj finserv small cap"]}
+  - {id: "bajaj-multi-cap", name: "Bajaj Finserv Multi Cap Fund",               category: "Multi Cap Fund",       match: ["bajaj finserv multi cap"]}
+  - {id: "bajaj-flexi-cap", name: "Bajaj Finserv Flexi Cap Fund",               category: "Flexi Cap Fund",       match: ["bajaj finserv flexi cap"]}
+  - {id: "bajaj-elss",      name: "Bajaj Finserv ELSS Tax Saver Fund",          category: "ELSS Fund",            match: ["bajaj finserv elss tax saver"]}
+
+  # --- Franklin Templeton Mutual Fund ---
+  - {id: "ft-large-mid",    name: "Franklin India Large & Mid Cap Fund",        category: "Large & Mid Cap Fund", match: ["franklin india large and midcap"]}
+  - {id: "ft-large-cap",    name: "Franklin India Large Cap Fund",              category: "Large Cap Fund",       match: ["franklin india large cap", "franklin india bluechip"]}
+  - {id: "ft-mid-cap",      name: "Franklin India Mid Cap Fund",                category: "Mid Cap Fund",         match: ["franklin india midcap", "franklin india prima"]}
+  - {id: "ft-small-cap",    name: "Franklin India Small Cap Fund",              category: "Small Cap Fund",       match: ["franklin india small cap", "franklin india smaller companies"]}
+  - {id: "ft-multi-cap",    name: "Franklin India Multi Cap Fund",              category: "Multi Cap Fund",       match: ["franklin india multicap"]}
+  - {id: "ft-flexi-cap",    name: "Franklin India Flexi Cap Fund",              category: "Flexi Cap Fund",       match: ["franklin india flexicap"]}
+  - {id: "ft-elss",         name: "Franklin India ELSS Tax Saver Fund",         category: "ELSS Fund",            match: ["franklin india elss tax saver"]}
+  - {id: "ft-focused",      name: "Franklin India Focused Equity Fund",         category: "Focused Fund",         match: ["franklin india focused equity"]}
+  - {id: "ft-value",        name: "Templeton India Value Fund",                 category: "Value Fund",           match: ["templeton india value"]}

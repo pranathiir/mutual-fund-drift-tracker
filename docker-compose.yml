@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      USE_POSTGRES: "false"
+      ENABLE_UPLOAD: "false"      # set true only on a private machine
+    volumes:
+      - ./data:/app/data           # your disclosures + the SQLite file survive restarts
+      - ./reports:/app/reports

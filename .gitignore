@@ -1,0 +1,33 @@
+# Secrets: NEVER commit these
+.env
+*.pem
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated at run time (rebuilt by `python -m src.pipeline bootstrap`)
+data/processed/*.db
+data/processed/*.pkl
+data/processed/*.json
+data/processed/*.csv
+data/samples/
+data/disclosures/_unzipped_*/
+amfi-data/
+logs/
+reports/*.md
+
+# Keep agent/BMAD tooling out of the repository
+_bmad/
+.agents/
+skills-lock.json
+
+# Keep the folders
+!reports/.gitkeep
+!data/processed/.gitkeep
+
+# NOTE: data/disclosures/<YYYY-MM>/ and data/reference/ ARE meant to be committed:
+# the hosted app rebuilds its database from them on start-up.

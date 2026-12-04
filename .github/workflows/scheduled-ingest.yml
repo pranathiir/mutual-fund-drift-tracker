@@ -1,0 +1,52 @@
+name: monthly-disclosures
+# Runs on the 15th (portfolios for month M are published by ~the 10th of M+1):
+#   1. downloads last month's files listed in config/sources.yaml (no-op if none configured)
+#   2. rebuilds scores/alerts and uploads the report
+#   3. commits any new files so the hosted app (which rebuilds from the repo) picks them up
+on:
+  schedule:
+    - cron: "0 4 15 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month to process (YYYY-MM). Blank = previous month."
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Work out the month
+        run: |
+          M="${{ github.event.inputs.month }}"
+          if [ -z "$M" ]; then M=$(date -d "$(date +%Y-%m-01) -1 month" +%Y-%m); fi
+          echo "MONTH=$M" >> "$GITHUB_ENV"
+      - name: Download this month's disclosures
+        run: python -m scripts.fetch_disclosures --month "$MONTH"
+      - name: Build database, scores and alerts
+        env:
+          USE_POSTGRES: "false"
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+        run: python -m src.pipeline backfill
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alert-reports
+          path: reports/*.md
+          if-no-files-found: ignore
+      - name: Commit new disclosure files
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/disclosures
+          git diff --cached --quiet || (git commit -m "Add disclosures for $MONTH" && git push)

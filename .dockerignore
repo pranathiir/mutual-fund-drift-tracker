@@ -1,0 +1,14 @@
+.git
+.github
+venv
+.venv
+__pycache__
+*.pyc
+.env
+logs
+reports/*.md
+data/processed/*.db
+data/samples
+amfi-data
+tests
+.pytest_cache
